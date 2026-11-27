@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التجارة الإلكترونية - إزاي المتاجر بتعرض المنتجات وتستقبل الطلبات</title>
+
+    <style>
+        /* تنسيق الصفحة العام والخطوط */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f3f5f8;
+            color: #222222;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* ترويسة الصفحة وبيانات الطالب */
+        .header {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 15px;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+
+        /* أزرار التفاعل */
+        .buttons {
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #welcomeBtn {
+            background-color: #f59e0b;
+            color: #000000;
+        }
+
+        #themeBtn, #toggleRefBtn {
+            background-color: #ffffff;
+            color: #1e3a8a;
+        }
+
+        button:hover {
+            opacity: 0.88;
+        }
+
+        /* صندوق رسالة الترحيب */
+        #welcomeMessage {
+            max-width: 600px;
+            margin: 15px auto 0;
+            padding: 12px;
+            background-color: #ffffff;
+            color: #1e3a8a;
+            border-radius: 6px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* حاوية الأقسام والبطاقات */
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+        }
+
+        .card h2 {
+            color: #1e3a8a;
+            font-size: 21px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 6px;
+        }
+
+        .card h3 {
+            color: #333333;
+            font-size: 18px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .card ul, .card ol {
+            padding-right: 24px;
+            margin-bottom: 12px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* تنسيق الصورة */
+        .image-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            width: 500px;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #cccccc;
+        }
+
+        .image-box p {
+            text-align: center;
+            font-size: 14px;
+            color: #666666;
+            margin-top: 6px;
+        }
+
+        /* تنسيق الجدول المتجاوب */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 10px 12px;
+            text-align: right;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* الروابط */
+        a {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* تذييل الصفحة */
+        .footer {
+            text-align: center;
+            padding: 18px;
+            background-color: #e5e7eb;
+            color: #444444;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        /* الوضع الليلي (تغيير لون الخلفية) */
+        body.dark {
+            background-color: #121212;
+            color: #e5e5e5;
+        }
+
+        body.dark .card {
+            background-color: #1e1e1e;
+            border-color: #333333;
+        }
+
+        body.dark .card h2 {
+            color: #60a5fa;
+            border-bottom-color: #333333;
+        }
+
+        body.dark .card h3 {
+            color: #f3f4f6;
+        }
+
+        body.dark .image-box p {
+            color: #aaaaaa;
+        }
+
+        body.dark tr:nth-child(even) {
+            background-color: #262626;
+        }
+
+        body.dark th, body.dark td {
+            border-color: #444444;
+        }
+
+        body.dark a {
+            color: #60a5fa;
+        }
+
+        body.dark .footer {
+            background-color: #1e1e1e;
+            color: #aaaaaa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الترويسة وبيانات الطالب -->
+    <div class="header">
+        <h1>التجارة الإلكترونية - إزاي المتاجر بتعرض المنتجات وتستقبل الطلبات</h1>
+        <p><strong>معهد:</strong> أكاديمية الدلتا &nbsp;|&nbsp; <strong>الفرقة:</strong> الثانية &nbsp;|&nbsp; <strong>العام الجامعي:</strong> 2026/2027</p>
+        <p><strong>إعداد الطالب:</strong> Ali Mohamed Hidaya &nbsp;|&nbsp; <strong>الرقم الجامعي:</strong> 2501090</p>
+        <p><strong>مادة:</strong> تطبيقات الإنترنت والمنصات الإلكترونية &nbsp;|&nbsp; <strong>تحت إشراف:</strong> د / Maha Zaghlole - م / بدر</p>
+
+        <!-- أزرار التفاعل (JavaScript) -->
+        <div class="buttons">
+            <button id="welcomeBtn">رسالة ترحيب</button>
+            <button id="themeBtn">تغيير لون الخلفية</button>
+            <button id="toggleRefBtn">إظهار / إخفاء المراجع</button>
+        </div>
+
+        <!-- عنصر عرض رسالة الترحيب -->
+        <div id="welcomeMessage"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- القسم الأول: المقدمة -->
+        <div class="card">
+            <h2>المقدمة</h2>
+            <p>
+                أنا اخترت موضوع <strong>التجارة الإلكترونية</strong> عشان كلنا دلوقتي بنشتري أونلاين من أمازون ونون وجوميا. كنت دايماً بسأل نفسي هو الموقع بيعرف منين المنتج خلص ولا لسه موجود وإزاي الطلب بيوصل لحد البيت. في البحث ده هشرح اللي فهمته بطريقة بسيطة.
+            </p>
+        </div>
+
+        <!-- القسم الثاني: عرض الموضوع -->
+        <div class="card">
+            <h2>عرض الموضوع</h2>
+
+            <h3>1. إيه هي التجارة الإلكترونية؟</h3>
+            <p>
+                هي ببساطة بيع وشرا المنتجات عن طريق الإنترنت بدل ما ننزل المحل. بدأت من زمان بس انتشرت جامد بعد 2010 لما الناس بقى معاها موبايلات ونت. فيه أنواع منها زي <b>B2C</b> يعني شركة بتبيع لعميل زي أمازون، و<b>C2C</b> يعني عميل بيبيع لعميل زي أوليكس.
+            </p>
+
+            <!-- صورة تعبر عن الموضوع -->
+            <div class="image-box">
+                <img src="ecommerce.jpg" alt="صورة توضح التجارة الإلكترونية وعرض المنتجات أونلاين">
+                <p>شكل (1): آلية عمل المتاجر الإلكترونية وعرض المنتجات</p>
+            </div>
+
+            <h3>2. إزاي المتجر بيعرض المنتجات؟</h3>
+            <p>
+                الموضوع متقسم جزئين أساسيين:
+            </p>
+            <p>
+                <strong>أولاً الواجهة اللي بنشوفها (Front-End):</strong> دي اللي بتتعمل بـ <b>HTML</b> و<b>CSS</b> و<b>JavaScript</b>. المنتج بيظهر كـ كارت فيه صورة واسم وسعر وزرار إضافة للسلة. الصور دي مش محطوطة كده وخلاص، دي متخزنة في قاعدة بيانات وكل صورة ليها وصف وسعر وكمية.
+            </p>
+            <p>
+                <strong>ثانياً قاعدة البيانات (Back-End):</strong> أي متجر كبير وراه قاعدة بيانات زي <b>MySQL</b> أو <b>MongoDB</b>. فيها جدول اسمه <b>Products</b> جواه كل حاجة عن المنتج. لما المنتج يخلص الكمية بتبقى صفر فالموقع تلقائياً بيكتب "غير متوفر"، وده بيحصل بـ <strong>API</strong> بيربط بين قاعدة البيانات والواجهة.
+            </p>
+            <p>
+                أنا جربت أشوف موقع زي أمازون لقيت إنهم بيستخدموا حاجة اسمها <strong>Filtering</strong> يعني أقدر أفلتر بالسعر والمقاس، وده بيتعمل بـ JavaScript بيبعت طلب للسيرفر ويرجع النتيجة من غير ما الصفحة تحمل من الأول.
+            </p>
+
+            <!-- جدول مقارنة ملخص للموضوع -->
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>الجزء / النوع</th>
+                        <th>التقنيات والأدوات المستخدمة</th>
+                        <th>الوظيفة في المتجر الإلكتروني</th>
+                    </tr>
+                    <tr>
+                        <td><strong>الواجهة الأمامية (Front-End)</strong></td>
+                        <td>HTML, CSS, JavaScript</td>
+                        <td>عرض كروت المنتجات، الفلترة بالسعر والمقاس، وسلة المشتريات.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الواجهة الخلفية (Back-End)</strong></td>
+                        <td>MySQL, MongoDB, API</td>
+                        <td>تخزين بيانات المنتجات والكميات المتاحة وتسجيل الطلبات الجديدة.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>نموذج B2C</strong></td>
+                        <td>مواقع مثل أمازون ونون</td>
+                        <td>شركة أو متجر يبيع المنتجات مباشرة للعميل.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>نموذج C2C</strong></td>
+                        <td>منصات مثل أوليكس (دوبيزل)</td>
+                        <td>عميل يعرض منتج ويبيعه لعميل آخر مباشرة.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>3. إزاي المتجر بيستقبل الطلبات؟</h3>
+            <p>
+                لما بدوس "إضافة للسلة" المنتج مش بيروح للشركة، هو بيتحفظ في حاجة اسمها <b>Cart</b> أو <b>Session</b> في المتصفح عندي لحد ما أدوس "إتمام الشراء"، وساعتها بيحصل 4 خطوات:
+            </p>
+            <ol>
+                <li><strong>إنشاء حساب أو إدخال البيانات:</strong> الاسم والعنوان ورقم التليفون.</li>
+                <li><strong>اختيار طريقة الدفع:</strong> عندنا في مصر أغلب الناس بتختار الدفع عند الاستلام، وفيه ناس بتدفع بفوري أو بالفيزا عن طريق بوابة دفع زي <b>Paymob</b> أو <b>FawryPay</b>.</li>
+                <li><strong>تأكيد الطلب:</strong> هنا الطلب بيتحول من السلة لجدول جديد في قاعدة البيانات اسمه <b>Orders</b> وبياخد رقم تتبع.</li>
+                <li><strong>إدارة الطلب:</strong> صاحب المتجر بيفتح لوحة تحكم <b>Dashboard</b> بيشوف الطلبات الجديدة ويغير حالتها من "قيد الانتظار" لـ "تم الشحن"، والعميل بيجيله رسالة على الواتساب أو الإيميل.</li>
+            </ol>
+
+            <h3>4. مثال عملي بسيط</h3>
+            <p>
+                لو عندي متجر صغير ببيع تيشيرتات، هحتاج:
+            </p>
+            <ul>
+                <li>صفحة تعرض التيشيرتات من قاعدة البيانات.</li>
+                <li>زرار <b>Add to Cart</b> بيحفظ المنتج بـ <b>LocalStorage</b>.</li>
+                <li>صفحة <b>Checkout</b> فيها فورم للعنوان.</li>
+                <li>ربط مع شركة شحن زي <b>بوسطة</b> أو <b>Mylerz</b> عشان التوصيل.</li>
+            </ul>
+
+            <h3>5. المميزات والعيوب اللي شفتها</h3>
+            <p>
+                <strong>المميزات:</strong> إنك تقدر تبيع 24 ساعة من غير محل، وتوصل لناس في أي مكان، وتكلفته أقل من المحل العادي.
+            </p>
+            <p>
+                <strong>العيوب:</strong> إن فيه ناس بتخاف تدفع أونلاين، وكمان المنافسة كبيرة جداً، ولازم اهتمام جامد بخدمة العملاء والمرتجعات.
+            </p>
+        </div>
+
+        <!-- القسم الثالث: الخاتمة -->
+        <div class="card">
+            <h2>الخاتمة</h2>
+            <p>
+                اللي فهمته إن التجارة الإلكترونية مش مجرد موقع شكله حلو، هي نظام كامل من عرض منتج واستقبال طلب ودفع وشحن. ولو حد عايز يبدأ مش لازم يعمل موقع من الصفر، ممكن يبدأ بمنصات جاهزة زي <strong>Shopify</strong> أو <strong>WooCommerce</strong> في ووردبريس ودي بتوفر وقت كبير. أنا شايف إن المجال ده مستقبله كبير في مصر خصوصاً مع انتشار الدفع الإلكتروني.
+            </p>
+        </div>
+
+        <!-- القسم الرابع: المراجع -->
+        <div class="card" id="referencesSection">
+            <h2>المراجع</h2>
+            <ul>
+                <li>
+                    <a href="https://www.shopify.com/blog/what-is-ecommerce" target="_blank">موقع Shopify – كيف تعمل المتاجر الإلكترونية</a>
+                </li>
+                <li>
+                    <a href="https://sell.amazon.com/beginners-guide" target="_blank">موقع Amazon Seller Guide</a>
+                </li>
+                <li>
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank">MDN Web Docs – شرح LocalStorage و APIs</a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank">قناة Elzero Web School – كورس E-commerce</a>
+                </li>
+                <li>
+                    <a href="https://developers.paymob.com/" target="_blank">موقع Paymob Developers – بوابات الدفع في مصر</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- التذييل -->
+    <div class="footer">
+        <p>إعداد الطالب: Ali Mohamed Hidaya (2501090) - الفرقة الثانية - أكاديمية الدلتا 2026/2027</p>
+    </div>
+
+    <!-- كود التفاعل JavaScript -->
+    <script>
+        // زر رسالة الترحيب
+        var welcomeBtn = document.getElementById("welcomeBtn");
+        var welcomeMessage = document.getElementById("welcomeMessage");
+
+        welcomeBtn.onclick = function () {
+            welcomeMessage.innerText = "أهلاً وسهلاً بك في بحثي عن التجارة الإلكترونية! شكراً لزيارتك.";
+            welcomeMessage.style.display = "block";
+        };
+
+        // زر تغيير لون الخلفية
+        var themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.onclick = function () {
+            document.body.classList.toggle("dark");
+        };
+
+        // زر إظهار وإخفاء قسم المراجع
+        var toggleRefBtn = document.getElementById("toggleRefBtn");
+        var referencesSection = document.getElementById("referencesSection");
+
+        toggleRefBtn.onclick = function () {
+            if (referencesSection.style.display === "none") {
+                referencesSection.style.display = "block";
+            } else {
+                referencesSection.style.display = "none";
+            }
+        };
+    </script>
+
+</body>
+</html>
